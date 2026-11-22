@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ipa-db
+    environment:
+      POSTGRES_DB: ipa
+      POSTGRES_USER: ipa
+      POSTGRES_PASSWORD: ipa
+    ports:
+      - "5432:5432"
+    volumes:
+      - ipa_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipa -d ipa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ipa_pgdata:
