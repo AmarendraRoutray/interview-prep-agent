@@ -2,3 +2,5 @@ Django>=5.2,<6.0
 djangorestframework>=3.16,<4.0
 psycopg[binary]>=3.2
 django-environ>=0.12
+pydantic>=2.7
+google-genai>=1.0

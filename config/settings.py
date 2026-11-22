@@ -10,6 +10,9 @@ env = environ.Env(
     DJANGO_DEBUG=(bool, False),
     DJANGO_ALLOWED_HOSTS=(list, ["localhost", "127.0.0.1"]),
     LLM_MAX_CALLS_PER_DAY=(int, 200),
+    LLM_TIMEOUT_SECONDS=(int, 60),
+    LLM_PRICE_PER_1M_INPUT=(float, 0.0),
+    LLM_PRICE_PER_1M_OUTPUT=(float, 0.0),
 )
 environ.Env.read_env(BASE_DIR / ".env")
 
@@ -98,4 +101,9 @@ GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
 GEMINI_MODEL = env("GEMINI_MODEL", default="gemini-2.5-flash")
 OLLAMA_BASE_URL = env("OLLAMA_BASE_URL", default="http://localhost:11434")
 OLLAMA_MODEL = env("OLLAMA_MODEL", default="llama3.1:8b")
-LLM_MAX_CALLS_PER_DAY = env("LLM_MAX_CALLS_PER_DAY")
+LLM_MAX_CALLS_PER_DAY = env("LLM_MAX_CALLS_PER_DAY")  # 0 disables the cap
+LLM_TIMEOUT_SECONDS = env("LLM_TIMEOUT_SECONDS")
+# Free tier = 0. Fill these in only if you move to a paid plan, so LLMCallLog shows real cost.
+LLM_PRICE_PER_1M_INPUT = env("LLM_PRICE_PER_1M_INPUT")
+LLM_PRICE_PER_1M_OUTPUT = env("LLM_PRICE_PER_1M_OUTPUT")
+
