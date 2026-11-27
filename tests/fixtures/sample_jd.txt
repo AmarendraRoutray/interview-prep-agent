@@ -1,0 +1,23 @@
+Python Backend Developer - Acme Systems (sample job description for tests, not a real posting)
+
+Location: Chennai, hybrid (3 days in office)
+
+About the role
+We are looking for a backend developer with 2-4 years of experience to build and maintain
+REST APIs for our logistics platform.
+
+Responsibilities
+- Design and build REST APIs using Django and Django REST Framework
+- Write clean, tested code and review pull requests
+- Optimize PostgreSQL queries and database models
+- Work with the product team to ship features every sprint
+
+Requirements
+- Strong Python programming skills
+- Hands-on experience with Django, DRF and the Django ORM
+- Good knowledge of PostgreSQL and SQL
+- Experience with Git and unit testing
+
+Good to have
+- Docker and basic CI/CD knowledge
+- Exposure to Celery and Redis
