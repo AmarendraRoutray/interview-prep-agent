@@ -41,3 +41,47 @@ class JDAnalysis(BaseModel):
     likely_interview_topics: list[str] = Field(
         description="Up to 8 topics based on the required skills and responsibilities"
     )
+
+class ExperienceEntry(BaseModel):
+    """One job from the resume. Values are copied from the text, not rewritten."""
+    
+    company: str = Field(description="Company name exactly as written")
+    title: str | None = Field(description="Job title exactly as written, or null")
+    start: str | None = Field(description="Start date as written, for example 'Apr 2024', or null")
+    end: str | None = Field(description="End date as written, or 'Present', or null")
+    summary: str = Field(description="One short sentence describing the role, from the text")
+    technologies: list[str] = Field(description="Tools named in THIS role's text, short names")
+
+class ProjectEntry(BaseModel):
+    """A project the resume describes (usually a personal or academic project)."""
+
+    name: str = Field(description="Project name as written")
+    description: str = Field(description="One short sentence from the text")
+    technologies: list[str] = Field(description="Tools named for this project, short names")
+
+class EducationEntry(BaseModel):
+    institution: str = Field(description="School or university name as written")
+    degree: str | None = Field(description="Degree or course as written, or null")
+    period: str | None = Field(description="Years as written, for example '2019 - 2023', or null")
+
+class ResumeProfile(BaseModel):
+    """Structured reading of one resume. Contact details are deliberately NOT part of it."""
+
+    headline: str | None = Field(description="Title or one-line headline under the name, or null")
+    total_experience_stated: str | None = Field(
+        description="Experience the resume states about itself, for example '2.5 years', or null"
+    )
+    skills: list[str] = Field(description="Skills as short names, one per item, no duplicates")
+    skills_in_progress: list[str] = Field(
+        description="Skills the resume says the candidate is currently learning, short names"
+    )
+    experience: list[ExperienceEntry] = Field(description="Jobs in the order they appear")
+    projects: list[ProjectEntry] = Field(description="Projects, or an empty list if none")
+    education: list[EducationEntry] = Field(description="Education entries in the order given")
+
+class GapSummary(BaseModel):
+    """What the model writes for a gap report. The skill lists themselves are NOT written by
+    the model: they are computed in plain Python (see agent/gap_report.py)."""
+
+    summary: str = Field(description="3 to 5 plain sentences based only on the data provided")
+    weak_areas: list[str] = Field(description="Up to 5 topics to prepare, most important first")

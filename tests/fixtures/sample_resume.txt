@@ -1,0 +1,19 @@
+SAMPLE CANDIDATE
+BACKEND DEVELOPER
+(Fictional resume for tests. Not a real person.)
+
+Backend developer with 2 years of experience building REST APIs with Python and Django.
+
+SKILLS
+Backend: Python, Django, Django REST Framework (DRF), Celery, Redis
+APIs: RESTful API Design, JWT Authentication, Postman
+Databases: PostgreSQL, MySQL
+Tools: Git, GitHub, GitHub Actions, Linux
+
+WORK EXPERIENCE
+Example Systems - Backend Developer | Jan 2023 - Dec 2024
+Built REST APIs using Django REST Framework for an inventory platform.
+Optimized PostgreSQL queries and added background jobs with Celery and Redis.
+
+EDUCATION
+2018 - 2022 Example University - Bachelor of Technology
